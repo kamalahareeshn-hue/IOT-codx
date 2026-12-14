@@ -1,0 +1,45 @@
+{
+  "name": "@iot-codx/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/sync-monaco.mjs",
+    "dev": "next dev --turbopack",
+    "prebuild": "node scripts/sync-monaco.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@radix-ui/react-dialog": "^1.3.4",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@wokwi/elements": "^1.9.2",
+    "@xyflow/react": "^13.1.0",
+    "avr8js": "^0.21.1",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "intel-hex": "^0.2.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.90.0",
+    "mongodb": "^7.10.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}

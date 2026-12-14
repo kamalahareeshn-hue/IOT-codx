@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "board": "arduino-uno",
+  "components": [
+    {
+      "id": "arduino-uno-1",
+      "type": "arduino-uno",
+      "name": "Arduino Uno R3",
+      "position": { "x": 60, "y": 80 },
+      "rotation": 0,
+      "properties": { "label": "UNO1" },
+      "pins": [
+        { "id": "GND.1", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "D13", "label": "D13 (SCK)", "kind": "digital" },
+        { "id": "5V", "label": "5V", "kind": "power", "voltage": 5 }
+      ]
+    },
+    {
+      "id": "breadboard-1",
+      "type": "breadboard-half",
+      "name": "Virtual Breadboard (Half)",
+      "position": { "x": 400, "y": 90 },
+      "rotation": 0,
+      "properties": { "label": "BB1" },
+      "pins": [
+        { "id": "E1", "label": "Row E1", "kind": "bus" },
+        { "id": "F1", "label": "Row F1", "kind": "bus" }
+      ]
+    },
+    {
+      "id": "resistor-1",
+      "type": "resistor-220",
+      "name": "Resistor 220Ω",
+      "position": { "x": 450, "y": 330 },
+      "rotation": 0,
+      "properties": { "label": "R1", "value": "220", "resistanceOhms": 220 },
+      "pins": [
+        { "id": "1", "label": "Lead 1", "kind": "passive" },
+        { "id": "2", "label": "Lead 2", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "led-1",
+      "type": "led-cyan",
+      "name": "LED (Cyan)",
+      "position": { "x": 610, "y": 310 },
+      "rotation": 0,
+      "properties": { "label": "LED1", "color": "#00e5ff" },
+      "pins": [
+        { "id": "A", "label": "Anode (+)", "kind": "passive" },
+        { "id": "C", "label": "Cathode (-)", "kind": "passive" }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "w-1",
+      "from": { "componentId": "arduino-uno-1", "pin": "D13" },
+      "to": { "componentId": "breadboard-1", "pin": "E1" },
+      "color": "#00e5ff",
+      "signal": "GPIO_D13"
+    },
+    {
+      "id": "w-2",
+      "from": { "componentId": "breadboard-1", "pin": "F1" },
+      "to": { "componentId": "resistor-1", "pin": "1" },
+      "color": "#00e5ff"
+    },
+    {
+      "id": "w-3",
+      "from": { "componentId": "resistor-1", "pin": "2" },
+      "to": { "componentId": "led-1", "pin": "A" },
+      "color": "#3b82f6"
+    },
+    {
+      "id": "w-4",
+      "from": { "componentId": "led-1", "pin": "C" },
+      "to": { "componentId": "arduino-uno-1", "pin": "GND.1" },
+      "color": "#475569",
+      "signal": "GND"
+    }
+  ],
+  "metadata": {
+    "projectId": "sample-blink-led",
+    "projectName": "Blink Cyan LED Starter",
+    "description": "Arduino Uno D13 wired through a 220Ω resistor to a cyan status LED.",
+    "boardName": "Arduino Uno",
+    "mcu": "atmega328p",
+    "clockHz": 16000000,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "generatedBy": "template"
+  }
+}

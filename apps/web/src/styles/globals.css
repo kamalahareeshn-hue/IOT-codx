@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg-void: #05070d;
+  --bg-surface: #0b101b;
+  --bg-elevated: #111928;
+  --bg-canvas: #070b14;
+  --border-subtle: #1b263b;
+  --border-active: #00e5ff;
+
+  --accent-primary: #00e5ff;
+  --accent-electric: #3b82f6;
+  --accent-secondary: #8b5cf6;
+
+  --state-success: #10b981;
+  --state-warning: #f59e0b;
+  --state-error: #ef4444;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.ide-grid-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08), transparent 55%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.hero-mesh-bg {
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 229, 255, 0.16), transparent),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(59, 130, 246, 0.14), transparent),
+    linear-gradient(to right, rgba(27, 38, 59, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 38, 59, 0.35) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(17, 25, 40, 0.85) 0%, rgba(11, 16, 27, 0.92) 100%);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}

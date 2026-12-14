@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iotcodx.dev/schemas/diagram.schema.json",
+  "title": "IOT Codx Circuit Diagram v1",
+  "type": "object",
+  "required": ["version", "board", "components", "connections", "metadata"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "board": {
+      "type": "string",
+      "minLength": 1
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "position", "properties", "pins"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,64}$"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            },
+            "additionalProperties": false
+          },
+          "rotation": {
+            "type": "number",
+            "enum": [0, 90, 180, 270]
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "number", "boolean"]
+            }
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "kind"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "kind": { "type": "string", "minLength": 1 },
+                "voltage": { "type": "number" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "color"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,64}$"
+          },
+          "from": { "$ref": "#/$defs/connectionEndpoint" },
+          "to": { "$ref": "#/$defs/connectionEndpoint" },
+          "color": { "type": "string", "minLength": 1 },
+          "signal": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["projectId", "projectName", "boardName", "mcu", "clockHz", "createdAt", "updatedAt"],
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1 },
+        "projectName": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "boardName": { "type": "string", "minLength": 1 },
+        "mcu": { "type": "string", "minLength": 1 },
+        "clockHz": { "type": "integer", "minimum": 1 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "generatedBy": {
+          "type": "string",
+          "enum": ["user", "template", "ai-copilot"]
+        },
+        "aiPrompt": { "type": "string" },
+        "extensions": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "connectionEndpoint": {
+      "type": "object",
+      "required": ["componentId", "pin"],
+      "properties": {
+        "componentId": { "type": "string", "minLength": 1 },
+        "pin": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

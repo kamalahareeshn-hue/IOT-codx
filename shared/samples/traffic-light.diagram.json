@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "board": "arduino-uno",
+  "components": [
+    {
+      "id": "arduino-uno-1",
+      "type": "arduino-uno",
+      "name": "Arduino Uno R3",
+      "position": { "x": 60, "y": 110 },
+      "rotation": 0,
+      "properties": { "label": "UNO1" },
+      "pins": [
+        { "id": "GND.1", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "GND.2", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "D11", "label": "D11 (PWM)", "kind": "pwm" },
+        { "id": "D10", "label": "D10 (PWM)", "kind": "pwm" },
+        { "id": "D9", "label": "D9 (PWM)", "kind": "pwm" },
+        { "id": "D2", "label": "D2", "kind": "digital" }
+      ]
+    },
+    {
+      "id": "resistor-r",
+      "type": "resistor-220",
+      "name": "Resistor 220Ω",
+      "position": { "x": 410, "y": 50 },
+      "rotation": 0,
+      "properties": { "label": "R_RED", "value": "220", "resistanceOhms": 220 },
+      "pins": [
+        { "id": "1", "label": "Lead 1", "kind": "passive" },
+        { "id": "2", "label": "Lead 2", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "resistor-g",
+      "type": "resistor-220",
+      "name": "Resistor 220Ω",
+      "position": { "x": 410, "y": 130 },
+      "rotation": 0,
+      "properties": { "label": "R_GRN", "value": "220", "resistanceOhms": 220 },
+      "pins": [
+        { "id": "1", "label": "Lead 1", "kind": "passive" },
+        { "id": "2", "label": "Lead 2", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "resistor-c",
+      "type": "resistor-220",
+      "name": "Resistor 220Ω",
+      "position": { "x": 410, "y": 210 },
+      "rotation": 0,
+      "properties": { "label": "R_CYN", "value": "220", "resistanceOhms": 220 },
+      "pins": [
+        { "id": "1", "label": "Lead 1", "kind": "passive" },
+        { "id": "2", "label": "Lead 2", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "led-red-1",
+      "type": "led-red",
+      "name": "LED (Red)",
+      "position": { "x": 570, "y": 30 },
+      "rotation": 0,
+      "properties": { "label": "STOP", "color": "red" },
+      "pins": [
+        { "id": "A", "label": "Anode (+)", "kind": "passive" },
+        { "id": "C", "label": "Cathode (-)", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "led-green-1",
+      "type": "led-green",
+      "name": "LED (Green)",
+      "position": { "x": 570, "y": 120 },
+      "rotation": 0,
+      "properties": { "label": "GO", "color": "green" },
+      "pins": [
+        { "id": "A", "label": "Anode (+)", "kind": "passive" },
+        { "id": "C", "label": "Cathode (-)", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "led-cyan-1",
+      "type": "led-cyan",
+      "name": "LED (Cyan)",
+      "position": { "x": 570, "y": 210 },
+      "rotation": 0,
+      "properties": { "label": "WALK", "color": "#00e5ff" },
+      "pins": [
+        { "id": "A", "label": "Anode (+)", "kind": "passive" },
+        { "id": "C", "label": "Cathode (-)", "kind": "passive" }
+      ]
+    },
+    {
+      "id": "pushbutton-1",
+      "type": "pushbutton",
+      "name": "Tactile Pushbutton",
+      "position": { "x": 420, "y": 310 },
+      "rotation": 0,
+      "properties": { "label": "PED_BTN", "color": "cyan" },
+      "pins": [
+        { "id": "1.l", "label": "1A", "kind": "passive" },
+        { "id": "2.l", "label": "2A", "kind": "passive" }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "w-r1",
+      "from": { "componentId": "arduino-uno-1", "pin": "D11" },
+      "to": { "componentId": "resistor-r", "pin": "1" },
+      "color": "#ef4444"
+    },
+    {
+      "id": "w-r2",
+      "from": { "componentId": "resistor-r", "pin": "2" },
+      "to": { "componentId": "led-red-1", "pin": "A" },
+      "color": "#ef4444"
+    },
+    {
+      "id": "w-r3",
+      "from": { "componentId": "led-red-1", "pin": "C" },
+      "to": { "componentId": "arduino-uno-1", "pin": "GND.1" },
+      "color": "#475569"
+    },
+    {
+      "id": "w-g1",
+      "from": { "componentId": "arduino-uno-1", "pin": "D10" },
+      "to": { "componentId": "resistor-g", "pin": "1" },
+      "color": "#10b981"
+    },
+    {
+      "id": "w-g2",
+      "from": { "componentId": "resistor-g", "pin": "2" },
+      "to": { "componentId": "led-green-1", "pin": "A" },
+      "color": "#10b981"
+    },
+    {
+      "id": "w-g3",
+      "from": { "componentId": "led-green-1", "pin": "C" },
+      "to": { "componentId": "arduino-uno-1", "pin": "GND.1" },
+      "color": "#475569"
+    },
+    {
+      "id": "w-c1",
+      "from": { "componentId": "arduino-uno-1", "pin": "D9" },
+      "to": { "componentId": "resistor-c", "pin": "1" },
+      "color": "#00e5ff"
+    },
+    {
+      "id": "w-c2",
+      "from": { "componentId": "resistor-c", "pin": "2" },
+      "to": { "componentId": "led-cyan-1", "pin": "A" },
+      "color": "#00e5ff"
+    },
+    {
+      "id": "w-c3",
+      "from": { "componentId": "led-cyan-1", "pin": "C" },
+      "to": { "componentId": "arduino-uno-1", "pin": "GND.1" },
+      "color": "#475569"
+    },
+    {
+      "id": "w-btn1",
+      "from": { "componentId": "arduino-uno-1", "pin": "D2" },
+      "to": { "componentId": "pushbutton-1", "pin": "1.l" },
+      "color": "#f59e0b"
+    },
+    {
+      "id": "w-btn2",
+      "from": { "componentId": "pushbutton-1", "pin": "2.l" },
+      "to": { "componentId": "arduino-uno-1", "pin": "GND.2" },
+      "color": "#475569"
+    }
+  ],
+  "metadata": {
+    "projectId": "sample-traffic-light",
+    "projectName": "Smart Traffic Light Controller",
+    "description": "3-LED traffic signal with pedestrian pushbutton on pin D2.",
+    "boardName": "Arduino Uno",
+    "mcu": "atmega328p",
+    "clockHz": 16000000,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "generatedBy": "template"
+  }
+}

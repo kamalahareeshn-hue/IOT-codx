@@ -1,0 +1,17 @@
+{
+  "name": "iot-codx-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IOT Codx — AI-powered web electronics and microcontroller simulation platform",
+  "workspaces": [
+    "apps/*",
+    "shared"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@iot-codx/web",
+    "build:web": "npm run build --workspace=@iot-codx/web",
+    "start:web": "npm run start --workspace=@iot-codx/web",
+    "test:web": "npm run test --workspace=@iot-codx/web",
+    "typecheck:web": "npm run typecheck --workspace=@iot-codx/web"
+  }
+}

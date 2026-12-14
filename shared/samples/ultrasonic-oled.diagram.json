@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "board": "arduino-uno",
+  "components": [
+    {
+      "id": "arduino-uno-1",
+      "type": "arduino-uno",
+      "name": "Arduino Uno R3",
+      "position": { "x": 60, "y": 100 },
+      "rotation": 0,
+      "properties": { "label": "UNO1" },
+      "pins": [
+        { "id": "5V", "label": "5V", "kind": "power", "voltage": 5 },
+        { "id": "GND.1", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "GND.2", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "D7", "label": "D7", "kind": "digital" },
+        { "id": "D6", "label": "D6 (PWM)", "kind": "pwm" },
+        { "id": "A4", "label": "A4 (SDA)", "kind": "i2c" },
+        { "id": "A5", "label": "A5 (SCL)", "kind": "i2c" }
+      ]
+    },
+    {
+      "id": "hc-sr04-1",
+      "type": "hc-sr04",
+      "name": "Ultrasonic HC-SR04",
+      "position": { "x": 430, "y": 40 },
+      "rotation": 0,
+      "properties": { "label": "SONAR1" },
+      "pins": [
+        { "id": "VCC", "label": "VCC (5V)", "kind": "power", "voltage": 5 },
+        { "id": "TRIG", "label": "TRIG", "kind": "digital" },
+        { "id": "ECHO", "label": "ECHO", "kind": "digital" },
+        { "id": "GND", "label": "GND", "kind": "ground", "voltage": 0 }
+      ]
+    },
+    {
+      "id": "ssd1306-1",
+      "type": "ssd1306",
+      "name": "SSD1306 OLED (128x64)",
+      "position": { "x": 430, "y": 210 },
+      "rotation": 0,
+      "properties": { "label": "OLED1" },
+      "pins": [
+        { "id": "GND", "label": "GND", "kind": "ground", "voltage": 0 },
+        { "id": "VCC", "label": "VCC", "kind": "power", "voltage": 5 },
+        { "id": "SCL", "label": "SCL", "kind": "i2c" },
+        { "id": "SDA", "label": "SDA", "kind": "i2c" }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "w-s-vcc",
+      "from": { "componentId": "arduino-uno-1", "pin": "5V" },
+      "to": { "componentId": "hc-sr04-1", "pin": "VCC" },
+      "color": "#ef4444"
+    },
+    {
+      "id": "w-s-gnd",
+      "from": { "componentId": "arduino-uno-1", "pin": "GND.1" },
+      "to": { "componentId": "hc-sr04-1", "pin": "GND" },
+      "color": "#475569"
+    },
+    {
+      "id": "w-s-trig",
+      "from": { "componentId": "arduino-uno-1", "pin": "D7" },
+      "to": { "componentId": "hc-sr04-1", "pin": "TRIG" },
+      "color": "#00e5ff"
+    },
+    {
+      "id": "w-s-echo",
+      "from": { "componentId": "arduino-uno-1", "pin": "D6" },
+      "to": { "componentId": "hc-sr04-1", "pin": "ECHO" },
+      "color": "#3b82f6"
+    },
+    {
+      "id": "w-o-vcc",
+      "from": { "componentId": "arduino-uno-1", "pin": "5V" },
+      "to": { "componentId": "ssd1306-1", "pin": "VCC" },
+      "color": "#ef4444"
+    },
+    {
+      "id": "w-o-gnd",
+      "from": { "componentId": "arduino-uno-1", "pin": "GND.2" },
+      "to": { "componentId": "ssd1306-1", "pin": "GND" },
+      "color": "#475569"
+    },
+    {
+      "id": "w-o-sda",
+      "from": { "componentId": "arduino-uno-1", "pin": "A4" },
+      "to": { "componentId": "ssd1306-1", "pin": "SDA" },
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "w-o-scl",
+      "from": { "componentId": "arduino-uno-1", "pin": "A5" },
+      "to": { "componentId": "ssd1306-1", "pin": "SCL" },
+      "color": "#f59e0b"
+    }
+  ],
+  "metadata": {
+    "projectId": "sample-ultrasonic-oled",
+    "projectName": "Ultrasonic Distance & I2C OLED",
+    "description": "HC-SR04 range sensor outputting measurements to an SSD1306 I2C OLED display.",
+    "boardName": "Arduino Uno",
+    "mcu": "atmega328p",
+    "clockHz": 16000000,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "generatedBy": "template"
+  }
+}
