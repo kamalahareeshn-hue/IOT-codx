@@ -7,6 +7,7 @@
     "dev": "next dev --turbopack",
     "prebuild": "node scripts/sync-monaco.mjs",
     "build": "next build",
+    "build:web": "npm run build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
